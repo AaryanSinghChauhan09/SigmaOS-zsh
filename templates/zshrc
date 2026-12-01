@@ -1,14 +1,14 @@
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 
-# Keep OMARCHY_PATH/PATH in sync with omarchy-dev-link/unlink state
-[[ -r /usr/share/omarchy/default/bash/env-bootstrap ]] && source /usr/share/omarchy/default/bash/env-bootstrap
+# Keep SIGMAOS_PATH/PATH in sync with sigmaos-dev-link/unlink state
+[[ -r /usr/share/sigmaos/default/bash/env-bootstrap ]] && source /usr/share/sigmaos/default/bash/env-bootstrap
 
 # Load zsh options, keybindings, and completion
-[[ -f /usr/share/omarchy-zsh/shell/zoptions ]] && source /usr/share/omarchy-zsh/shell/zoptions
+[[ -f /usr/share/sigmaos-zsh/shell/zoptions ]] && source /usr/share/sigmaos-zsh/shell/zoptions
 
 # Load shared shell configuration (aliases, functions, environment, tool init)
-[[ -f /usr/share/omarchy-zsh/shell/all ]] && source /usr/share/omarchy-zsh/shell/all
+[[ -f /usr/share/sigmaos-zsh/shell/all ]] && source /usr/share/sigmaos-zsh/shell/all
 
 # Add your own customizations below
 #

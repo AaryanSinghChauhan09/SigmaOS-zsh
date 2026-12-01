@@ -3,9 +3,9 @@ set -euo pipefail
 
 REPO="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 ZSHRC="${ZDOTDIR:-$HOME}/.zshrc"
-BEGIN_MARK="# >>> omarchy-zsh dev >>>"
-END_MARK="# <<< omarchy-zsh dev <<<"
-PKG_ZOPTIONS_LINE='[[ -f /usr/share/omarchy-zsh/shell/zoptions ]] && source /usr/share/omarchy-zsh/shell/zoptions'
+BEGIN_MARK="# >>> sigmaos-zsh dev >>>"
+END_MARK="# <<< sigmaos-zsh dev <<<"
+PKG_ZOPTIONS_LINE='[[ -f /usr/share/sigmaos-zsh/shell/zoptions ]] && source /usr/share/sigmaos-zsh/shell/zoptions'
 
 usage() {
   cat <<USAGE
@@ -19,7 +19,7 @@ Options:
   --omadots PATH   Also overlay omadots' working tree (shell/aliases,
                    envs, functions, inits) so edits to the shared shell
                    config show up in dev shells. Defaults to
-                   \$OMARCHY_DEV_OMADOTS_PATH if set.
+                   \$SIGMAOS_DEV_OMADOTS_PATH if set.
 USAGE
 }
 
@@ -47,7 +47,7 @@ while (( $# )); do
 done
 
 # Flag wins; otherwise fall back to the env var.
-omadots="${omadots:-${OMARCHY_DEV_OMADOTS_PATH:-}}"
+omadots="${omadots:-${SIGMAOS_DEV_OMADOTS_PATH:-}}"
 
 if [[ -n $omadots ]]; then
   if [[ ! -d $omadots/config/shell ]]; then
@@ -58,7 +58,7 @@ if [[ -n $omadots ]]; then
 fi
 
 if [[ ! -f $ZSHRC ]]; then
-  echo "No ~/.zshrc found at $ZSHRC. Run omarchy-setup-zsh first." >&2
+  echo "No ~/.zshrc found at $ZSHRC. Run sigmaos-setup-zsh first." >&2
   exit 1
 fi
 
@@ -71,11 +71,11 @@ fi
   printf '%s\n' "$BEGIN_MARK"
   printf 'fpath=("%s/shell/completions" $fpath)\n' "$REPO"
   printf '[[ -f "%s/shell/zoptions" ]] && source "%s/shell/zoptions"\n' "$REPO" "$REPO"
-  printf 'unfunction _omarchy 2>/dev/null\n'
-  printf 'autoload -Uz _omarchy\n'
+  printf 'unfunction _sigmaos 2>/dev/null\n'
+  printf 'autoload -Uz _sigmaos\n'
   if [[ -n $omadots ]]; then
     # Re-source the pure-data overlays in the same order as
-    # /usr/share/omarchy-zsh/shell/all. We skip `inits` on purpose:
+    # /usr/share/sigmaos-zsh/shell/all. We skip `inits` on purpose:
     # tool initializers (mise/starship/zoxide/try) aren't idempotent
     # under re-source, and the system version already ran. Edits to
     # inits need a real `bin/dev-pkg-test` rebuild to validate.
@@ -83,10 +83,10 @@ fi
       printf '[[ -f "%s/config/shell/%s" ]] && source "%s/config/shell/%s"\n' \
         "$omadots" "$f" "$omadots" "$f"
     done
-    printf 'print -P "%%F{yellow}⚠ omarchy-zsh dev linked: %%B%s%%b (omadots: %%B%s%%b) — run %%U'\''bin/dev-unlink'\''%%u to restore packaged version%%f"\n' \
+    printf 'print -P "%%F{yellow}⚠ sigmaos-zsh dev linked: %%B%s%%b (omadots: %%B%s%%b) — run %%U'\''bin/dev-unlink'\''%%u to restore packaged version%%f"\n' \
       "$REPO" "$omadots"
   else
-    printf 'print -P "%%F{yellow}⚠ omarchy-zsh dev linked: %%B%s%%b — run %%U'\''bin/dev-unlink'\''%%u to restore packaged version%%f"\n' \
+    printf 'print -P "%%F{yellow}⚠ sigmaos-zsh dev linked: %%B%s%%b — run %%U'\''bin/dev-unlink'\''%%u to restore packaged version%%f"\n' \
       "$REPO"
   fi
   printf '%s\n' "$END_MARK"
@@ -96,8 +96,8 @@ fi
 # line with the fresh dev block. If a custom ~/.zshrc no longer has the
 # packaged source line, append the block as a fallback.
 awk '
-  /^# >>> omarchy-zsh dev/ { skip=1; next }
-  skip && /^# <<< omarchy-zsh dev/ { skip=0; next }
+  /^# >>> sigmaos-zsh dev/ { skip=1; next }
+  skip && /^# <<< sigmaos-zsh dev/ { skip=0; next }
   !skip { print }
 ' "$ZSHRC" > "$ZSHRC.tmp"
 

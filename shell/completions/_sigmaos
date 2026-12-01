@@ -1,14 +1,14 @@
-#compdef omarchy
+#compdef sigmaos
 
-_omarchy_summary_from_file() {
+_sigmaos_summary_from_file() {
   local file="$1" line
   REPLY=""
 
   [[ -r $file ]] || return 1
 
   while IFS= read -r line; do
-    if [[ $line == '# omarchy:summary='* ]]; then
-      REPLY="${line#'# omarchy:summary='}"
+    if [[ $line == '# sigmaos:summary='* ]]; then
+      REPLY="${line#'# sigmaos:summary='}"
       return 0
     fi
   done < "$file"
@@ -16,13 +16,13 @@ _omarchy_summary_from_file() {
   return 1
 }
 
-_omarchy() {
-  local omarchy_path bin_dir
-  omarchy_path=$(command -v omarchy 2>/dev/null) || return 0
-  bin_dir=$(dirname -- "$(readlink -f -- "$omarchy_path" 2>/dev/null || printf '%s' "$omarchy_path")")
+_sigmaos() {
+  local sigmaos_path bin_dir
+  sigmaos_path=$(command -v sigmaos 2>/dev/null) || return 0
+  bin_dir=$(dirname -- "$(readlink -f -- "$sigmaos_path" 2>/dev/null || printf '%s' "$sigmaos_path")")
   [[ -d $bin_dir ]] || return 0
 
-  local prefix="omarchy"
+  local prefix="sigmaos"
   local i part
   for ((i = 2; i < CURRENT; i++)); do
     part="${words[i]}"
@@ -49,10 +49,10 @@ _omarchy() {
       candidates+=("$next")
 
       exact_file="$bin_dir/$prefix-$next"
-      if [[ -f $exact_file && -x $exact_file ]] && _omarchy_summary_from_file "$exact_file"; then
+      if [[ -f $exact_file && -x $exact_file ]] && _sigmaos_summary_from_file "$exact_file"; then
         descriptions[$next]="$REPLY"
         has_exact_summary[$next]=1
-      elif _omarchy_summary_from_file "$file"; then
+      elif _sigmaos_summary_from_file "$file"; then
         descriptions[$next]="$REPLY"
       fi
     fi
@@ -60,7 +60,7 @@ _omarchy() {
 
   if (( CURRENT == 2 )); then
     candidates+=("commands")
-    descriptions[commands]="List documented Omarchy commands"
+    descriptions[commands]="List documented SigmaOS commands"
     has_exact_summary[commands]=1
   fi
 
@@ -71,13 +71,13 @@ _omarchy() {
   for next in "${candidates[@]}"; do
     summary="${descriptions[$next]:-}"
     if (( ${descendant_counts[$next]:-0} > 1 )) && [[ -z ${has_exact_summary[$next]:-} ]]; then
-      summary="Omarchy $next commands"
+      summary="SigmaOS $next commands"
     fi
     summary="${summary//:/ -}"
     described_candidates+=("$next:$summary")
   done
 
-  _describe -t omarchy-commands 'omarchy command' described_candidates -S " " -q
+  _describe -t sigmaos-commands 'sigmaos command' described_candidates -S " " -q
 }
 
-_omarchy "$@"
+_sigmaos "$@"

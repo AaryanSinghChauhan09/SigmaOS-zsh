@@ -2,7 +2,7 @@
 set -euo pipefail
 
 REPO="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-PKGBUILD_SRC="${1:-$HOME/Work/omarchy/omarchy-pkgs/pkgbuilds/omarchy-zsh}"
+PKGBUILD_SRC="${1:-$HOME/Work/sigmaos/sigmaos-pkgs/pkgbuilds/sigmaos-zsh}"
 
 if [[ ! -f $PKGBUILD_SRC/PKGBUILD ]]; then
   echo "PKGBUILD not found in: $PKGBUILD_SRC" >&2
@@ -22,7 +22,7 @@ if [[ -n $(git -C "$REPO" status --porcelain) ]]; then
 fi
 pkgver="dev.${short_sha}${dirty}"
 
-build_dir=$(mktemp -d -t omarchy-zsh-pkg-test.XXXXXX)
+build_dir=$(mktemp -d -t sigmaos-zsh-pkg-test.XXXXXX)
 trap 'rm -rf "$build_dir"' EXIT
 
 cp -a "$PKGBUILD_SRC"/. "$build_dir/"

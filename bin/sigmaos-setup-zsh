@@ -3,9 +3,9 @@ set -e
 
 ZSHRC="${HOME}/.zshrc"
 BASHRC="${HOME}/.bashrc"
-ZSHRC_TEMPLATE="/usr/share/omarchy-zsh/templates/zshrc"
-BASHRC_TEMPLATE="/usr/share/omarchy-zsh/templates/bashrc"
-INPUTRC_SRC="/usr/share/omarchy-zsh/shell/inputrc"
+ZSHRC_TEMPLATE="/usr/share/sigmaos-zsh/templates/zshrc"
+BASHRC_TEMPLATE="/usr/share/sigmaos-zsh/templates/bashrc"
+INPUTRC_SRC="/usr/share/sigmaos-zsh/shell/inputrc"
 ZSHRC_BACKUP="${HOME}/.zshrc.backup-$(date +%Y%m%d-%H%M%S)"
 BASHRC_BACKUP="${HOME}/.bashrc.backup-$(date +%Y%m%d-%H%M%S)"
 

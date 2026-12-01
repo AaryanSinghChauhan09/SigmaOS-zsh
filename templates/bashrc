@@ -1,8 +1,8 @@
 # If not running interactively, don't do anything (leave this at the top of this file)
 [[ $- != *i* ]] && return
 
-# Keep OMARCHY_PATH/PATH in sync with omarchy-dev-link/unlink state
-[[ -r /usr/share/omarchy/default/bash/env-bootstrap ]] && source /usr/share/omarchy/default/bash/env-bootstrap
+# Keep SIGMAOS_PATH/PATH in sync with sigmaos-dev-link/unlink state
+[[ -r /usr/share/sigmaos/default/bash/env-bootstrap ]] && source /usr/share/sigmaos/default/bash/env-bootstrap
 
 # Auto-launch zsh shell if in interactive bash
 if command -v zsh &> /dev/null; then
@@ -14,6 +14,6 @@ if command -v zsh &> /dev/null; then
 fi
 
 # Load shared shell configuration (bash fallback when zsh is unavailable)
-[[ -f /usr/share/omarchy-zsh/shell/all ]] && source /usr/share/omarchy-zsh/shell/all
+[[ -f /usr/share/sigmaos-zsh/shell/all ]] && source /usr/share/sigmaos-zsh/shell/all
 
 # Add your own exports, aliases, and functions below.
