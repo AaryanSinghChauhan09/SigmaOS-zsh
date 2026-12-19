@@ -1,6 +1,6 @@
 ---
 name: sigmaos-zsh-maintenance
-description: Maintain SigmaOS-zsh (sigmaos): Maintain SigmaOS-zsh implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-zsh (sigmaos): Maintain SigmaOS-zsh implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-zsh Maintenance & Parity Skill
