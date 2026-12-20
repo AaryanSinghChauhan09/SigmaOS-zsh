@@ -1,6 +1,6 @@
 # SigmaOS-zsh
 
-SigmaOS -zsh component.
+> Forked from AaryanSinghChauhan09/SigmaOS-zsh (MIT). See `SIGMAOS_FORK.md`.
 
 ## Overview
 
