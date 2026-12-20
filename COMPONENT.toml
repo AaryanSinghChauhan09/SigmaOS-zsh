@@ -1,5 +1,6 @@
 [component]
 name = "zsh"
+description = "> Forked from AaryanSinghChauhan09/SigmaOS-zsh (MIT). See `SIGMAOS_FORK.md`"
 id = "sigmaos-zsh"
 kind = "component"
 license = "GPL-3.0-or-later"
