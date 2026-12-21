@@ -1,7 +1,5 @@
 # SigmaOS-zsh
 
-> Forked from AaryanSinghChauhan09/SigmaOS-zsh (MIT). See `SIGMAOS_FORK.md`.
-
 ## Overview
 
 `SigmaOS-zsh` is a SigmaOS component repository. It follows the fleet-wide
