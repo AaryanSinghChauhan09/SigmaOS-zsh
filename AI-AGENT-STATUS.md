@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-zsh
 - **Description:** > Forked from AaryanSinghChauhan09/SigmaOS-zsh (MIT). See `SIGMAOS_FORK.md`
-- **Implementation:** No source files detected (meta/docs only)
+- **Implementation:** 1 shell script(s), ~79 LOC
 - **Language:** shell · **Maturity:** unknown
 - **Tests:** no `tests/` dir · **CI workflows:** 1
 - **Last commit:** docs: fix build/test gates in wiki staging and agent rules (2026-12-21)
