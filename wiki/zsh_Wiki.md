@@ -1,6 +1,6 @@
 # SigmaOS-zsh Component Wiki
 
-SigmaOS SigmaOS-zsh component
+Zsh config & plugins
 
 ## Overview
 
