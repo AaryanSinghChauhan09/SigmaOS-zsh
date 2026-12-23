@@ -1,5 +1,5 @@
 [component]
-name = "zsh"
+name = "SigmaOS-zsh"
 description = "Zsh config & plugins"
 id = "sigmaos-zsh"
 kind = "component"
